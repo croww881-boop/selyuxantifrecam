@@ -1,0 +1,22 @@
+name: SelyuxAntiFreecam
+main: id.selyux.antifreecam.SelyuxAntiFreecam
+version: ${project.version}
+api-version: '1.21.11'
+author: Selyux
+description: Anti-freecam - menutup bagian bawah world dengan lapisan stone/deepslate palsu (client-side) ala Donut SMP / Ageis.
+folia-supported: true
+
+commands:
+  selyuxantifreecam:
+    description: Perintah admin SelyuxAntiFreecam
+    usage: /<command> reload
+    aliases: [safc, antifreecam]
+    permission: selyuxantifreecam.admin
+
+permissions:
+  selyuxantifreecam.admin:
+    description: Akses /selyuxantifreecam reload
+    default: op
+  selyuxantifreecam.bypass:
+    description: Melihat world asli (tanpa lapisan palsu)
+    default: false
