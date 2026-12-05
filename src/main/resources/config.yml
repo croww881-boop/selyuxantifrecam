@@ -1,0 +1,31 @@
+# SelyuxAntiFreecam
+# Lapisan dikirim sebagai blok PALSU ke client saja. World asli di server tidak diubah.
+
+# Saat player turun, berapa chunk di sekitarnya yang dibuka asli.
+# 0 = hanya 1 chunk (chunk tempat player berdiri). 1 = area 3x3 chunk, dst.
+reveal-radius-chunks: 0
+
+# Saat player naik lagi, lapisan baru ditutup setelah Y > reveal-at-y + hysteresis.
+hysteresis: 2
+
+# Jangan pasang lapisan di kolom yang bioma-nya laut.
+skip-ocean: true
+ocean-biome-contains:
+  - ocean
+
+# Lapisan dari atas ke bawah.
+#   from-y / to-y  : rentang Y yang ditutup (inklusif)
+#   block          : blok palsu yang dilihat client
+#   reveal-at-y    : lapisan ini dibuka asli (untuk chunk player) jika Y player <= nilai ini
+# Angka reveal-at-y diambil dari contoh Ageis (55 / 40 / 12), silakan ubah.
+# Bedrock (-64..-60) tidak disentuh.
+layers:
+  - { from-y: 44,  to-y: 21,  block: STONE,     reveal-at-y: 55 }
+  - { from-y: 20,  to-y: 0,   block: STONE,     reveal-at-y: 40 }
+  - { from-y: -1,  to-y: -59, block: DEEPSLATE, reveal-at-y: 12 }
+
+worlds:
+  world:
+    enabled: true
+  world_nether:
+    enabled: false
