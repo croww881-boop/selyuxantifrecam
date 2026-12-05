@@ -26,7 +26,7 @@ public final class SelyuxAntiFreecam extends JavaPlugin {
         manager.reload();
 
         PacketEvents.getAPI().getEventManager().registerListener(
-                new ChunkPacketListener(manager), PacketListenerPriority.NORMAL);
+                new ChunkPacketListener(manager)),
         PacketEvents.getAPI().init();
 
         getServer().getPluginManager().registerEvents(new CoverListener(manager), this);
